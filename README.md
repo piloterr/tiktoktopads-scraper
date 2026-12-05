@@ -191,10 +191,10 @@ Example response from the API reference, abridged — real values depend on the 
 | `objectives[]` | object[] |  |
 | `objectives[].label` | string |  |
 | `objectives[].value` | integer |  |
-| `voice_over` | object |  |
+| `voice_over` | null |  |
 | `share_count` | integer |  |
 | `industry_key` | string |  |
-| `keyword_list` | object |  |
+| `keyword_list` | null |  |
 | `landing_page` | string |  |
 | `comment_count` | integer |  |
 | `advertiser_name` | string |  |
