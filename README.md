@@ -8,15 +8,15 @@
 
 The **Piloterr TikTok Top Ads Scraper API** lets you extract public data from TikTok Top Ads as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **TikTok Top Ads Ad API** — Get one TikTok Creative Center Top Ad by URL or id: creative, landing page, CTR, and engagement (100 credits).
-- **TikTok Top Ads Search API** — Search TikTok Creative Center Top Ads by region, objective, period, and keyword.
+- **TikTok Top Ads Ad API** — TikTok Top Ads API: get one Creative Center top ad by URL or ID, with the creative, landing page, CTR and engagement metrics.
+- **TikTok Top Ads Search API** — Search TikTok Creative Center top ads by region, objective, period or keyword: advertiser, headline, CTR, likes, video preview and pagination.
 
 Use it for brand monitoring, social listening, influencer research, ad intelligence or content analytics on public data.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [TikTok Top Ads Ad API](#tiktok-top-ads-ad-api) | `/v2/tiktoktopads/ad` | 100 | Get one TikTok Creative Center Top Ad by URL or id |
-| [TikTok Top Ads Search API](#tiktok-top-ads-search-api) | `/v2/tiktoktopads/search` | 100 | Search TikTok Creative Center Top Ads by region, objective, period, and keyword. Returns ad cards and pagination (100 credits). |
+| [TikTok Top Ads Ad API](#tiktok-top-ads-ad-api) | `/v2/tiktoktopads/ad` | 100 | TikTok Top Ads API |
+| [TikTok Top Ads Search API](#tiktok-top-ads-search-api) | `/v2/tiktoktopads/search` | 100 | Search TikTok Creative Center top ads by region, objective, period or keyword |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## TikTok Top Ads Ad API
 
-Get one TikTok Creative Center Top Ad by URL or id: creative, landing page, CTR, and engagement (100 credits).
+TikTok Top Ads API: get one Creative Center top ad by URL or ID, with the creative, landing page, CTR and engagement metrics.
 
 `GET | POST https://api.piloterr.com/v2/tiktoktopads/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -201,7 +201,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## TikTok Top Ads Search API
 
-Search TikTok Creative Center Top Ads by region, objective, period, and keyword. Returns ad cards and pagination (100 credits).
+Search TikTok Creative Center top ads by region, objective, period or keyword: advertiser, headline, CTR, likes, video preview and pagination.
 
 `GET | POST https://api.piloterr.com/v2/tiktoktopads/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -381,6 +381,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — TikTok Top Ads plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
