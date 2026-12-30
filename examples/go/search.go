@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=AR")
+	params.Set("query", "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=US")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/tiktoktopads/search?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

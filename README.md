@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="TikTok Top Ads Scraper API by Piloterr – scrape TikTok Top Ads data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tiktoktopads-scraper"><img src="images/banner.png" alt="TikTok Top Ads Scraper API by Piloterr – scrape TikTok Top Ads data as JSON" width="100%"></a>
 </p>
 
 # TikTok Top Ads Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tiktoktopads-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr TikTok Top Ads Scraper API** lets you extract public data from TikTok Top Ads as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
@@ -33,7 +33,7 @@ Use it for brand monitoring, social listening, influencer research, ad intellige
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tiktoktopads-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -55,7 +55,7 @@ TikTok Top Ads API: get one Creative Center top ad by URL or ID, with the creati
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Ad id or detail URL from search. |
+| `query` | string | ✅ | Ad detail URL from search, or the numeric ad id. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/tiktoktopads/ad",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://ads.tiktok.com/business/creativecenter/topads/7686267188656750612/pc/en?period=30",
+        "query": "https://ads.tiktok.com/business/creativecenter/topads/7539904751544598536/pc/en?period=180",
     },
     timeout=120,
 )
@@ -99,7 +99,7 @@ type TiktokTopAdsAd = {
     label?: string;
     value?: number;
   }[];
-  voice_over?: unknown;
+  voice_over?: boolean;
   share_count?: number;
   industry_key?: string;
   keyword_list?: unknown;
@@ -109,7 +109,7 @@ type TiktokTopAdsAd = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://ads.tiktok.com/business/creativecenter/topads/7686267188656750612/pc/en?period=30",
+  "query": "https://ads.tiktok.com/business/creativecenter/topads/7539904751544598536/pc/en?period=180",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/tiktoktopads/ad?${params}`, {
@@ -130,7 +130,7 @@ POST https://api.piloterr.com/v2/tiktoktopads/ad
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://ads.tiktok.com/business/creativecenter/topads/7686267188656750612/pc/en?period=30"}
+{"query": "https://ads.tiktok.com/business/creativecenter/topads/7539904751544598536/pc/en?period=180"}
 ```
 </details>
 
@@ -140,34 +140,38 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "ctr": 0.22,
-  "url": "https://ads.tiktok.com/business/creativecenter/topads/7686267188656750612/pc/en?period=30",
-  "cost": 1,
-  "ad_id": "7686267188656750612",
+  "ctr": 0.16,
+  "url": "https://ads.tiktok.com/business/creativecenter/topads/7539904751544598536/pc/en?period=180",
+  "cost": 2,
+  "ad_id": "7539904751544598536",
   "format": "video",
   "source": "TikTok Ads Manager",
-  "duration": 32.9,
-  "headline": "25% Off Our Popular Juice Groove Router Jig. Limited Time Sale!",
+  "duration": 5.654,
+  "headline": "Team up with your running partner in new Nike.",
   "countries": [
-    "US"
+    "GB"
   ],
-  "image_url": "https://p16.tiktokcdn.com/detail-cover.jpg",
+  "image_url": "https://p19-common-sign.tiktokcdn.com/tos-alisg-p-0051c001-sg/o8AUgsBAWKExQi2jK5zsHYAIbzIjdAEWMiiva~tplv-noop.image",
   "objective": "campaign_objective_conversion",
-  "video_url": "https://v16.tiktokcdn.com/detail.mp4",
-  "like_count": 39,
+  "video_url": "https://v16m-default.tiktokcdn.com/2f11b12536eaee84a137bf7a7f3ee231/6b32cd22/video/tos/alisg/tos-alisg-ve-51c800-sg/oksdQoB5UlYHAB2oOEvA8…",
+  "like_count": 1864,
   "objectives": [
     {
       "label": "campaign_objective_conversion",
       "value": 3
+    },
+    {
+      "label": "campaign_objective_traffic",
+      "value": 1
     }
   ],
-  "voice_over": null,
-  "share_count": 1,
-  "industry_key": "label_21103000000",
+  "voice_over": false,
+  "share_count": 37,
+  "industry_key": "label_30101000000",
   "keyword_list": null,
-  "landing_page": "https://craftedelements.com/products/juice-groove-router-jig",
-  "comment_count": 0,
-  "advertiser_name": "crafted elements"
+  "landing_page": "https://www.jdsports.co.uk/brand/nike/sport/gym/",
+  "comment_count": 40,
+  "advertiser_name": "JD Sports"
 }
 ```
 
@@ -175,29 +179,29 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `ctr` | number |  |
-| `url` | string |  |
-| `cost` | integer |  |
-| `ad_id` | string |  |
-| `format` | string |  |
-| `source` | string |  |
-| `duration` | number |  |
-| `headline` | string |  |
-| `countries` | string[] |  |
-| `image_url` | string |  |
-| `objective` | string |  |
-| `video_url` | string |  |
-| `like_count` | integer |  |
-| `objectives[]` | object[] |  |
+| `ctr` | number | Click-through rate value given by TikTok. |
+| `url` | string | Creative Center page of the ad. |
+| `cost` | integer | Cost level given by TikTok. |
+| `ad_id` | string | Identifier of the ad. |
+| `format` | string | Format of the ad, always video. |
+| `source` | string | Source of the ad as given by TikTok. |
+| `duration` | number | Length of the video, in seconds. |
+| `headline` | string | Ad text, or null. |
+| `countries` | string[] | Country codes where the ad ran. |
+| `image_url` | string | Temporary URL of the video cover. |
+| `objective` | string | Main campaign objective label. |
+| `video_url` | string | Temporary URL of the video file. |
+| `like_count` | integer | Number of likes. |
+| `objectives[]` | object[] | Campaign objectives, each with a label and a numeric value. |
 | `objectives[].label` | string |  |
 | `objectives[].value` | integer |  |
-| `voice_over` | null |  |
-| `share_count` | integer |  |
-| `industry_key` | string |  |
-| `keyword_list` | null |  |
-| `landing_page` | string |  |
-| `comment_count` | integer |  |
-| `advertiser_name` | string |  |
+| `voice_over` | boolean | Whether the video has a voice-over, or null. |
+| `share_count` | integer | Number of shares. |
+| `industry_key` | string | TikTok industry label of the ad. |
+| `keyword_list` | null | Keywords of the ad, or null. |
+| `landing_page` | string | URL the ad sends to. |
+| `comment_count` | integer | Number of comments. |
+| `advertiser_name` | string | Advertiser name as published by TikTok, or null. |
 
 ## TikTok Top Ads Search API
 
@@ -209,15 +213,15 @@ Search TikTok Creative Center top ads by region, objective, period or keyword: a
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Full TikTok Top Ads search URL, or a keyword. |
+| `query` | string | — | Top Ads search URL, or free text used as keyword. |
 | `keyword` | string | — | Brand or product keyword. |
-| `region` | string | — | ISO country code (`country_code`). |
-| `objective` | string | — | Campaign objective id (URL param `object`). |
-| `period` | string | — | Lookback window: `7`, `30`, or `180`. |
-| `order_by` | string | — | Sort: `for_you`, `reach`/`impression`, `ctr`/`like`. |
-| `industry` | string | — | Industry key filter. |
-| `page` | number | — | Page number. |
-| `per_page` | number | — | Page size (max 20). |
+| `region` | string | — | Two-letter country code. |
+| `objective` | string | — | Numeric campaign objective id, as in the `objectives` values of the ad endpoint. |
+| `period` | string | — | Lookback window in days: `7`, `30` or `180`. |
+| `order_by` | string | — | Sort order: `for_you`, `reach`, `impression`, `ctr` or `like`. `ctr` and `like` both sort by likes. |
+| `industry` | string | — | TikTok industry id: the number found in `industry_key`. |
+| `page` | number | — | Page number, starting at 1. |
+| `per_page` | number | — | Results per page, at most 20. |
 
 ### Python example
 
@@ -230,7 +234,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/tiktoktopads/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=AR",
+        "query": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=US",
     },
     timeout=120,
 )
@@ -269,7 +273,7 @@ type TiktokTopAdsSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=AR",
+  "query": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=US",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/tiktoktopads/search?${params}`, {
@@ -290,7 +294,7 @@ POST https://api.piloterr.com/v2/tiktoktopads/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=AR"}
+{"query": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=US"}
 ```
 </details>
 
@@ -302,27 +306,41 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "ctr": 0.97,
-      "url": "https://ads.tiktok.com/business/creativecenter/topads/7683821191329005569/pc/en?period=30",
-      "cost": 0,
-      "ad_id": "7683821191329005569",
+      "ctr": 0.16,
+      "url": "https://ads.tiktok.com/business/creativecenter/topads/7539904751544598536/pc/en?period=180",
+      "cost": 2,
+      "ad_id": "7539904751544598536",
       "format": "video",
-      "headline": "DESCUBRE",
-      "image_url": "https://p16.tiktokcdn.com/cover.jpg",
-      "objective": "campaign_objective_lead_generation",
-      "video_url": "https://v16.tiktokcdn.com/video.mp4",
-      "like_count": 4120,
-      "industry_key": "label_10104000000",
-      "advertiser_name": "Example Brand"
+      "headline": "Team up with your running partner in new Nike.",
+      "image_url": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0051c001-sg/o8AUgsBAWKExQi2jK5zsHYAIbzIjdAEWMiiva~tplv-noop.image",
+      "objective": "campaign_objective_conversion",
+      "video_url": "https://v16m-default.tiktokcdn.com/2d4ab04c08ea0a8022cf4f9abc603d12/6b32cd1b/video/tos/alisg/tos-alisg-ve-51c800-sg/oksdQoB5UlYHAB2oOEvA8…",
+      "like_count": 1864,
+      "industry_key": "label_30101000000",
+      "advertiser_name": "JD Sports"
+    },
+    {
+      "ctr": 0.14,
+      "url": "https://ads.tiktok.com/business/creativecenter/topads/7298743349665923073/pc/en?period=180",
+      "cost": 2,
+      "ad_id": "7298743349665923073",
+      "format": "video",
+      "headline": "Produtos raros e originais das maiores marcas de moda streetwear, nike, adidas e muito mais.",
+      "image_url": "https://p19-common-sign.tiktokcdn.com/tos-alisg-p-0051c001-sg/oIxaKzUiKYBZEo8R7ZA6AsC6WGAKiIUprdYvA~tplv-noop.image",
+      "objective": "campaign_objective_traffic",
+      "video_url": "https://v16m-default.tiktokcdn.com/80a6a5ece4f37c91d1085c25fc627621/6b32cd25/video/tos/alisg/tos-alisg-ve-51c800-sg/ocdApBE6RrDXNlgzNjOiF…",
+      "like_count": 10185,
+      "industry_key": "label_30101000000",
+      "advertiser_name": "Droper"
     }
   ],
   "pagination": {
-    "next": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=AR&page=2",
+    "next": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=180&keyword=nike&page=2",
     "page": 1,
     "cursor": "2",
-    "per_page": 20,
-    "total_pages": 3,
-    "total_results": 47
+    "per_page": 10,
+    "total_pages": 30,
+    "total_results": 300
   }
 }
 ```
@@ -331,7 +349,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ad cards: ad_id, url, advertiser_name, headline, format, image_url, video_url, like_count, ctr, cost, objective and industry_key. |
 | `results[].ctr` | number |  |
 | `results[].url` | string |  |
 | `results[].cost` | integer |  |
@@ -344,7 +362,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].like_count` | integer |  |
 | `results[].industry_key` | string |  |
 | `results[].advertiser_name` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages, next (Creative Center URL of the next page) and cursor. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.cursor` | string |  |
@@ -379,7 +397,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — TikTok Top Ads plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — TikTok Top Ads plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=tiktoktopads-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -395,7 +413,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/tiktoktopads/ad` **100**, `/v2/tiktoktopads/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/tiktoktopads/ad` **100**, `/v2/tiktoktopads/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=tiktoktopads-scraper) for plans.
 
 ### What data does the TikTok Top Ads API return?
 
@@ -442,20 +460,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=tiktoktopads-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tiktoktopads-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tiktoktopads-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tiktoktopads-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>TikTok Top Ads is a trademark of its respective owner. This repository is not affiliated with or endorsed by TikTok Top Ads. Examples are released under the MIT license.</sub>

@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node ad.mjs
 
 const params = new URLSearchParams({
-  "query": "https://ads.tiktok.com/business/creativecenter/topads/7686267188656750612/pc/en?period=30",
+  "query": "https://ads.tiktok.com/business/creativecenter/topads/7539904751544598536/pc/en?period=180",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/tiktoktopads/ad?${params}`, {

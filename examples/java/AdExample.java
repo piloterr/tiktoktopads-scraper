@@ -14,7 +14,7 @@ public class AdExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://ads.tiktok.com/business/creativecenter/topads/7686267188656750612/pc/en?period=30");
+        String query = "query=" + enc("https://ads.tiktok.com/business/creativecenter/topads/7539904751544598536/pc/en?period=180");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/tiktoktopads/ad?" + query))

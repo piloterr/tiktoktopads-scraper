@@ -14,7 +14,7 @@ public class SearchExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=AR");
+        String query = "query=" + enc("https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=US");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/tiktoktopads/search?" + query))

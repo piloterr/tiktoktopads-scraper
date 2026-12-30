@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/tiktoktopads/search")
-uri.query = URI.encode_www_form('query' => 'https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=AR')
+uri.query = URI.encode_www_form('query' => 'https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=US')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")
